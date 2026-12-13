@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kafe Ramelau | Highland Coffee from Timor-Leste</title>
+  <meta name="description" content="Kafe Ramelau roasts and serves specialty Arabica grown on the slopes of Mount Ramelau, in Ermera and Maubisse, Timor-Leste.">
+  <meta name="theme-color" content="#0f2522">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============ SVG sprite: illustrations reused across the page ============ -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <!-- Logo mark: Mount Ramelau over a rising sun -->
+    <symbol id="logo-mark" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="20" fill="var(--logo-bg, #00754a)"/>
+      <circle cx="20" cy="17" r="6" fill="#ffffff" opacity=".9"/>
+      <path d="M6 29 L15 17 L19 22 L24 14 L34 29 Z" fill="var(--logo-peak, #0f2522)"/>
+      <path d="M22 17 L24 14 L26 17 L24.6 16.2 L23.4 17.2 Z" fill="#ffffff"/>
+    </symbol>
+
+    <!-- Coffee bag -->
+    <symbol id="art-bag" viewBox="0 0 200 260">
+      <path d="M32 44 L168 44 L182 248 Q182 258 172 258 L28 258 Q18 258 18 248 Z" fill="#c9a27a"/>
+      <path d="M32 44 L168 44 L170 70 L30 70 Z" fill="#b38a60"/>
+      <path d="M30 18 L170 18 L170 46 L30 46 Z" fill="#a67c52"/>
+      <path d="M30 18 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 l7 -6 l7 6 Z" fill="#a67c52"/>
+      <circle cx="100" cy="88" r="6" fill="#8d6a45"/>
+      <rect x="38" y="108" width="124" height="118" rx="12" fill="var(--label, #00754a)"/>
+      <path d="M56 150 L78 124 L88 136 L100 118 L122 150 Z" fill="#ffffff" opacity=".95"/>
+      <path d="M96 124 L100 118 L104 124 Z" fill="var(--label, #00754a)"/>
+      <rect x="54" y="160" width="92" height="2" fill="#ffffff" opacity=".5"/>
+    </symbol>
+
+    <!-- Takeaway cup -->
+    <symbol id="art-cup" viewBox="0 0 200 260">
+      <path d="M62 44 Q100 22 138 44 Z" fill="#163330"/>
+      <path d="M40 44 H160 A8 8 0 0 1 168 52 V64 H32 V52 A8 8 0 0 1 40 44 Z" fill="#163330"/>
+      <path d="M42 64 L158 64 L142 250 Q141 256 135 256 L65 256 Q59 256 58 250 Z" fill="#f4f1ec"/>
+      <path d="M48 122 L152 122 L146 194 L54 194 Z" fill="var(--label, #00754a)"/>
+      <circle cx="100" cy="158" r="22" fill="#ffffff"/>
+      <path d="M86 168 L96 154 L100 159 L106 150 L116 168 Z" fill="var(--label, #00754a)"/>
+    </symbol>
+
+    <!-- Iced coffee -->
+    <symbol id="art-iced" viewBox="0 0 200 260">
+      <rect x="118" y="4" width="10" height="96" rx="4" transform="rotate(14 123 52)" fill="var(--label, #00754a)"/>
+      <path d="M40 84 Q100 28 160 84 Z" fill="#ffffff" opacity=".28" stroke="#ffffff" stroke-opacity=".7" stroke-width="2"/>
+      <rect x="34" y="80" width="132" height="10" rx="5" fill="#ffffff" opacity=".85"/>
+      <path d="M44 90 L156 90 L141 250 Q140 256 134 256 L66 256 Q60 256 59 250 Z" fill="#ffffff" opacity=".16" stroke="#ffffff" stroke-opacity=".6" stroke-width="2"/>
+      <path d="M49 132 L151 132 L141 250 Q140 254 135 254 L65 254 Q60 254 59 250 Z" fill="#6b3e26"/>
+      <path d="M49 132 L151 132 L148 168 Q100 150 52 168 Z" fill="#c79a74"/>
+      <rect x="66" y="104" width="30" height="30" rx="5" transform="rotate(-12 81 119)" fill="#ffffff" opacity=".55"/>
+      <rect x="104" y="112" width="26" height="26" rx="5" transform="rotate(16 117 125)" fill="#ffffff" opacity=".45"/>
+      <rect x="84" y="180" width="22" height="22" rx="4" transform="rotate(8 95 191)" fill="#ffffff" opacity=".25"/>
+    </symbol>
+
+    <!-- Ceramic mug on saucer -->
+    <symbol id="art-mug" viewBox="0 0 200 260">
+      <ellipse cx="100" cy="236" rx="92" ry="18" fill="#e3e6e4"/>
+      <ellipse cx="100" cy="232" rx="60" ry="9" fill="#c9cfcc"/>
+      <path d="M160 140 Q196 140 192 172 Q188 200 152 196" fill="none" stroke="#f4f1ec" stroke-width="12" stroke-linecap="round"/>
+      <path d="M34 124 H166 V160 Q166 228 100 228 Q34 228 34 160 Z" fill="#f4f1ec"/>
+      <ellipse cx="100" cy="124" rx="66" ry="16" fill="#ffffff"/>
+      <ellipse cx="100" cy="125" rx="57" ry="11" fill="#6b3e26"/>
+      <path d="M100 132 C88 124 88 116 95 116 C98 116 100 119 100 121 C100 119 102 116 105 116 C112 116 112 124 100 132 Z" fill="#d9b48f"/>
+      <path d="M80 98 Q72 86 80 74 Q88 62 80 50" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+      <path d="M118 102 Q110 90 118 78 Q126 66 118 54" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Coffee bean -->
+    <symbol id="art-bean" viewBox="0 0 40 56">
+      <ellipse cx="20" cy="28" rx="17" ry="25" fill="#6b3e26"/>
+      <path d="M20 5 C11 18 29 36 20 51" fill="none" stroke="#3e2215" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Line icons (1.75px stroke, rounded caps) -->
+    <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-11 4 6.5 2.5-4L21 20Z"/><path d="M7.6 12.2 9.5 14l1.6-1.4"/></g></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></g></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.5 2.2 2.5C11 8.5 11 6 12 3Z"/></g></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-6.5 9.5-8.5"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4-2 1.3a11 11 0 0 0 6.7 6.7l1.3-2 4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></g></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 8H16V4.5h-2.2A3.8 3.8 0 0 0 10 8.3V11H8v3.5h2V21h3.5v-6.5H16l.5-3.5h-3V8.8a.8.8 0 0 1 .8-.8Z"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></g></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAVBAR / HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a class="logo" href="#top" aria-label="Kafe Ramelau home">
+        <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="logo__text">Kafe<br>Ramelau</span>
+      </a>
+
+      <nav class="nav__menu" id="nav-menu" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="#top" class="nav__link is-active">Home</a></li>
+          <li><a href="#story" class="nav__link">Our Story</a></li>
+          <li><a href="#coffee" class="nav__link">Coffee</a></li>
+          <li><a href="#why" class="nav__link">Why Us</a></li>
+          <li><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="cart-btn" type="button" aria-label="Cart, 0 items" data-cart-button>
+          <svg aria-hidden="true"><use href="#i-cart"/></svg>
+          <span class="cart-btn__count" data-cart-count>0</span>
+        </button>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" data-nav-toggle>
+          <svg class="icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="bean bean--1" aria-hidden="true"><use href="#art-bean"/></svg>
+      <svg class="bean bean--2 bean--blur" aria-hidden="true"><use href="#art-bean"/></svg>
+      <svg class="bean bean--3" aria-hidden="true"><use href="#art-bean"/></svg>
+
+      <div class="container hero__grid">
+        <div class="hero__copy reveal">
+          <p class="eyebrow">From the slopes of Mount Ramelau.</p>
+          <h1 class="display-lg" id="hero-title">Highland coffee,<br>grown in <span class="accent">Timor</span></h1>
+          <p class="hero__lead">Single-origin Arabica from the volcanic hills of Ermera and Maubisse, picked by hand, roasted with care and poured fresh, from our farmers' cups to yours.</p>
+
+          <div class="hero__cta">
+            <a href="#coffee" class="btn btn-primary btn-lg">Shop our coffee</a>
+            <div class="hero__price" aria-live="polite">
+              <span class="hero__price-label" data-hero-name>Ramelau Peak, 250g</span>
+              <span class="price" data-hero-price>$14.50</span>
+            </div>
+          </div>
+
+          <div class="hero__thumbs" role="tablist" aria-label="Choose a featured coffee">
+            <button class="thumb is-active" type="button" role="tab" aria-selected="true"
+              data-art="art-bag" data-label="#00754a" data-name="Ramelau Peak, 250g" data-price="$14.50" data-word="Ramelau">
+              <svg aria-hidden="true" style="--label:#00754a"><use href="#art-bag"/></svg>
+              <span class="sr-only">Ramelau Peak beans</span>
+            </button>
+            <button class="thumb" type="button" role="tab" aria-selected="false"
+              data-art="art-cup" data-label="#00754a" data-name="Ramelau Flat White" data-price="$4.80" data-word="Flat White">
+              <svg aria-hidden="true" style="--label:#00754a"><use href="#art-cup"/></svg>
+              <span class="sr-only">Flat white</span>
+            </button>
+            <button class="thumb" type="button" role="tab" aria-selected="false"
+              data-art="art-iced" data-label="#00754a" data-name="Maubisse Cold Brew" data-price="$5.20" data-word="Cold Brew">
+              <svg aria-hidden="true" style="--label:#00754a"><use href="#art-iced"/></svg>
+              <span class="sr-only">Iced cold brew</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__slab">
+            <span class="hero__vertical">
+              <span class="hero__vertical-fill" data-hero-word>Ramelau</span>
+              <span class="hero__vertical-outline" data-hero-word>Ramelau</span>
+            </span>
+          </div>
+          <svg class="hero__product" data-hero-art style="--label:#00754a"><use href="#art-bag"/></svg>
+          <p class="hero__note">
+            <span>Grown at 1,500 m</span>
+            <svg viewBox="0 0 80 60" class="doodle"><path d="M4 8 C30 2 60 14 54 34 C50 46 34 44 40 34 C46 24 66 34 72 52 M64 46 L72 53 L76 43" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ribbon band -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon__track">
+        <span>Kafe Ramelau</span><span>Ermera</span><span>Maubisse</span><span>Kafe Ramelau</span><span>Letefoho</span><span>Timor-Leste</span>
+        <span>Kafe Ramelau</span><span>Ermera</span><span>Maubisse</span><span>Kafe Ramelau</span><span>Letefoho</span><span>Timor-Leste</span>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT / OUR STORY ============ -->
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="container story__grid">
+        <div class="story__visual reveal">
+          <svg class="story__mountain" viewBox="0 0 480 420" role="img" aria-labelledby="mtn-title">
+            <title id="mtn-title">Illustration of Mount Ramelau rising above coffee-growing hills</title>
+            <rect width="480" height="420" rx="40" fill="#00754a"/>
+            <circle cx="120" cy="96" r="40" fill="#ffffff" opacity=".9"/>
+            <path d="M0 300 L120 170 L190 230 L270 110 L340 190 L400 150 L480 240 L480 420 L0 420 Z" fill="#00623e"/>
+            <path d="M255 127 L270 110 L285 127 L276 122 L270 130 L263 122 Z" fill="#ffffff"/>
+            <path d="M0 340 Q120 270 240 320 T480 300 L480 420 L0 420 Z" fill="#163330"/>
+            <path d="M0 380 Q140 330 280 370 T480 360 L480 420 L0 420 Z" fill="#0f2522"/>
+            <g fill="#1e9e5a">
+              <circle cx="70" cy="344" r="10"/><circle cx="96" cy="336" r="8"/><circle cx="150" cy="330" r="10"/>
+              <circle cx="330" cy="330" r="9"/><circle cx="360" cy="326" r="11"/><circle cx="410" cy="322" r="8"/>
+            </g>
+            <g fill="#e8735a"><circle cx="74" cy="346" r="2.5"/><circle cx="152" cy="333" r="2.5"/><circle cx="362" cy="329" r="2.5"/></g>
+            <text x="270" y="96" text-anchor="middle" fill="#ffffff" font-family="Montserrat, sans-serif" font-weight="700" font-size="13" letter-spacing="1.2">2,986 M</text>
+          </svg>
+          <div class="story__badge">
+            <span class="story__badge-num">200+</span>
+            <span class="story__badge-txt">years of coffee<br>in these hills</span>
+          </div>
+        </div>
+
+        <div class="story__copy reveal">
+          <h2 class="section-tab" id="story-title">Our story</h2>
+          <h3 class="display-md">Rooted in the <span class="accent">mountains</span></h3>
+          <p>Kafe Ramelau began with a simple idea: the coffee growing on the misty slopes below Timor-Leste's highest peak deserved to be tasted the way the farmers taste it. Fresh, honest and full of character.</p>
+          <p>We work directly with smallholder families in Ermera, Letefoho and Maubisse, where cherries ripen slowly in volcanic soil under the shade of tall trees. Every bag we roast carries their names, their harvest and the story of the island.</p>
+          <ul class="story__stats">
+            <li><strong>40+</strong><span>Partner farming families</span></li>
+            <li><strong>3</strong><span>Growing regions</span></li>
+            <li><strong>100%</strong><span>Hand-picked Arabica</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COFFEE COLLECTION / PRODUCTS ============ -->
+    <section class="section coffee" id="coffee" aria-labelledby="coffee-title">
+      <div class="container">
+        <div class="coffee__head">
+          <h2 class="section-tab" id="coffee-title">Our coffee</h2>
+          <div class="tabs" role="tablist" aria-label="Filter coffee collection">
+            <button class="tabs__item is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button class="tabs__item" type="button" role="tab" aria-selected="false" data-filter="beans">Beans</button>
+            <button class="tabs__item" type="button" role="tab" aria-selected="false" data-filter="drinks">Drinks</button>
+            <button class="tabs__item" type="button" role="tab" aria-selected="false" data-filter="home">At home</button>
+          </div>
+        </div>
+
+        <ul class="products" data-products>
+          <li class="product product--feature reveal" data-category="beans">
+            <div class="product__art product__art--circle">
+              <svg style="--label:#00754a" aria-hidden="true"><use href="#art-bag"/></svg>
+            </div>
+            <span class="badge">Best seller</span>
+            <h3 class="product__name">Ramelau Peak</h3>
+            <p class="product__meta">Ermera · Washed Typica · 250g</p>
+            <p class="product__notes">Dark chocolate, mandarin, brown sugar</p>
+            <div class="product__foot">
+              <span class="product__price">$14.50</span>
+              <button class="btn btn-light btn-sm" type="button" data-add="Ramelau Peak">Add to cart</button>
+            </div>
+          </li>
+
+          <li class="product reveal" data-category="beans">
+            <div class="product__art"><svg style="--label:#163330" aria-hidden="true"><use href="#art-bag"/></svg></div>
+            <h3 class="product__name">Maubisse Highland</h3>
+            <p class="product__meta">Maubisse · Honey process · 250g</p>
+            <p class="product__notes">Caramel, red apple, toasted almond</p>
+            <div class="product__foot">
+              <span class="product__price">$15.90</span>
+              <button class="btn btn-primary btn-sm" type="button" data-add="Maubisse Highland">Add to cart</button>
+            </div>
+          </li>
+
+          <li class="product reveal" data-category="beans">
+            <div class="product__art"><svg style="--label:#6b3e26" aria-hidden="true"><use href="#art-bag"/></svg></div>
+            <h3 class="product__name">Letefoho Reserve</h3>
+            <p class="product__meta">Letefoho · Natural micro-lot · 200g</p>
+            <p class="product__notes">Wild berries, cacao nib, jasmine</p>
+            <div class="product__foot">
+              <span class="product__price">$18.50</span>
+              <button class="btn btn-primary btn-sm" type="button" data-add="Letefoho Reserve">Add to cart</button>
+            </div>
+          </li>
+
+          <li class="product reveal" data-category="beans">
+            <div class="product__art"><svg style="--label:#0f2522" aria-hidden="true"><use href="#art-bag"/></svg></div>
+            <h3 class="product__name">Tatamailau Espresso</h3>
+            <p class="product__meta">House blend · Dark roast · 500g</p>
+            <p class="product__notes">Molasses, cocoa, a long sweet finish</p>
+            <div class="product__foot">
+              <span class="product__price">$23.90</span>
+              <button class="btn btn-primary btn-sm" type="button" data-add="Tatamailau Espresso">Add to cart</button>
+            </div>
+          </li>
+
+          <li class="product reveal" data-category="drinks">
+            <div class="product__art"><svg style="--label:#00754a" aria-hidden="true"><use href="#art-cup"/></svg></div>
+            <h3 class="product__name">Ramelau Flat White</h3>
+            <p class="product__meta">Double ristretto · Silky milk</p>
+            <p class="product__notes">Our signature morning cup</p>
+            <div class="product__foot">
+              <span class="product__price">$4.80</span>
+              <button class="btn btn-primary btn-sm" type="button" data-add="Ramelau Flat White">Add to cart</button>
+            </div>
+          </li>
+
+          <li class="product reveal" data-category="drinks">
+            <div class="product__art"><svg style="--label:#00754a" aria-hidden="true"><use href="#art-iced"/></svg></div>
+            <h3 class="product__name">Maubisse Cold Brew</h3>
+            <p class="product__meta">Steeped 18 hours · Over ice</p>
+            <p class="product__notes">Smooth, chocolatey, low acidity</p>
+            <div class="product__foot">
+              <span class="product__price">$5.20</span>
+              <button class="btn btn-primary btn-sm" type="button" data-add="Maubisse Cold Brew">Add to cart</button>
+            </div>
+          </li>
+
+          <li class="product reveal" data-category="drinks">
+            <div class="product__art"><svg aria-hidden="true"><use href="#art-mug"/></svg></div>
+            <h3 class="product__name">Timor Pour-Over</h3>
+            <p class="product__meta">Single origin of the week</p>
+            <p class="product__notes">Brewed by hand, served black</p>
+            <div class="product__foot">
+              <span class="product__price">$4.50</span>
+              <button class="btn btn-primary btn-sm" type="button" data-add="Timor Pour-Over">Add to cart</button>
+            </div>
+          </li>
+
+          <li class="product reveal" data-category="home">
+            <div class="product__art"><svg style="--label:#1e9e5a" aria-hidden="true"><use href="#art-bag"/></svg></div>
+            <h3 class="product__name">Drip Bag Pack</h3>
+            <p class="product__meta">10 single-cup drip bags</p>
+            <p class="product__notes">Fresh Ramelau coffee anywhere</p>
+            <div class="product__foot">
+              <span class="product__price">$11.90</span>
+              <button class="btn btn-primary btn-sm" type="button" data-add="Drip Bag Pack">Add to cart</button>
+            </div>
+          </li>
+        </ul>
+
+        <p class="coffee__more"><a href="#contact" class="text-link">Wholesale &amp; cafés</a></p>
+      </div>
+    </section>
+
+    <!-- ============ WHY CHOOSE US ============ -->
+    <section class="section why" id="why" aria-labelledby="why-title">
+      <svg class="bean bean--4 bean--blur" aria-hidden="true"><use href="#art-bean"/></svg>
+      <div class="container">
+        <h2 class="why__title reveal" id="why-title">
+          <span class="why__line">Unmatched</span>
+          <span class="why__line why__line--accent">quality <span class="outline" aria-hidden="true">quality</span></span>
+        </h2>
+        <p class="why__intro reveal">Four promises in every bag and every cup that leaves our roastery.</p>
+
+        <ul class="features">
+          <li class="feature reveal">
+            <span class="feature__icon"><svg aria-hidden="true"><use href="#i-mountain"/></svg></span>
+            <h3 class="feature__title">High-altitude grown</h3>
+            <p>Our coffee grows between 1,200 and 1,700 metres, where cool nights slow the cherries and build sweetness.</p>
+          </li>
+          <li class="feature reveal">
+            <span class="feature__icon"><svg aria-hidden="true"><use href="#i-hand"/></svg></span>
+            <h3 class="feature__title">Farmer direct</h3>
+            <p>We buy straight from families and cooperatives and pay above market prices, so more of every cup stays in Timor.</p>
+          </li>
+          <li class="feature reveal">
+            <span class="feature__icon"><svg aria-hidden="true"><use href="#i-leaf"/></svg></span>
+            <h3 class="feature__title">Shade grown &amp; natural</h3>
+            <p>Grown under native shade trees with no synthetic chemicals, the way Timorese farmers have done it for generations.</p>
+          </li>
+          <li class="feature reveal">
+            <span class="feature__icon"><svg aria-hidden="true"><use href="#i-flame"/></svg></span>
+            <h3 class="feature__title">Roasted fresh weekly</h3>
+            <p>Small batches, roasted every week and shipped within days, so every bag reaches you at its peak.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT / CTA ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section-tab" id="contact-title">Get in touch</h2>
+        <div class="contact__grid">
+          <form class="form-card reveal" novalidate data-contact-form>
+            <h3 class="form-card__title">Say hello</h3>
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Full name" required>
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="f-topic">I'm interested in</label>
+              <select id="f-topic" name="topic">
+                <option>Ordering coffee</option>
+                <option>Wholesale for my café</option>
+                <option>Visiting the farms</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-msg">Message</label>
+              <textarea id="f-msg" name="message" rows="4" placeholder="Tell us a little more" required></textarea>
+              <p class="field__error" aria-live="polite"></p>
+            </div>
+            <button class="btn btn-primary btn-lg form-card__submit" type="submit">Send message</button>
+          </form>
+
+          <div class="contact__side">
+            <div class="thanks-card reveal" data-thanks tabindex="-1">
+              <h3 class="thanks-card__title" data-thanks-title>Visit the roastery</h3>
+              <p data-thanks-msg>Pull up a stool, watch the roaster turn and try this week's single origin. Bring a friend, we'll pour two.</p>
+              <ul class="contact__list">
+                <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Rua de Ramelau 12, Dili, Timor-Leste</span></li>
+                <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Mon–Sat 7:00–18:00 · Sun 8:00–14:00</span></li>
+                <li><svg aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:hello@kaferamelau.com">hello@kaferamelau.com</a></li>
+                <li><svg aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+67077000000">+670 7700 0000</a></li>
+              </ul>
+              <a href="#coffee" class="round-btn" aria-label="Browse our coffee"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="cta-strip reveal">
+              <p class="cta-strip__text">Run a café? Serve <span class="accent">Timor</span> on your bar.</p>
+              <a href="mailto:wholesale@kaferamelau.com" class="btn btn-light">Wholesale enquiry</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer__watermark" aria-hidden="true">Ramelau</div>
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="#top" aria-label="Kafe Ramelau, back to top">
+          <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <span class="logo__text">Kafe<br>Ramelau</span>
+        </a>
+        <p>Specialty coffee from the mountains of Timor-Leste. Where every cup tells a story.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a>
+        </div>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer">
+        <h3 class="footer__heading">Explore</h3>
+        <ul>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#coffee">Coffee collection</a></li>
+          <li><a href="#why">Why choose us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__stamp">
+        <svg viewBox="0 0 120 120" class="stamp" aria-hidden="true">
+          <defs><path id="stamp-circle" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+          <circle cx="60" cy="60" r="58" fill="none" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="60" cy="60" r="32" fill="#fff"/>
+          <text font-family="Montserrat, sans-serif" font-size="10.5" font-weight="700" fill="#fff"><textPath href="#stamp-circle" textLength="270" lengthAdjust="spacing">PRODUCT OF TIMOR-LESTE · ARABICA ·</textPath></text>
+          <path d="M42 70 L53 55 L58 61 L65 51 L78 70 Z" fill="#00754a"/>
+        </svg>
+        <p>Every bag is traceable to the village where it was grown.</p>
+      </div>
+
+      <form class="footer__subscribe" novalidate data-subscribe-form>
+        <h3 class="footer__heading">Subscribe</h3>
+        <p>New harvests, roast days and brewing tips. No spam.</p>
+        <div class="subscribe">
+          <label for="s-email" class="sr-only">Email address</label>
+          <input id="s-email" type="email" placeholder="Your email" autocomplete="email" required>
+          <button type="submit" aria-label="Subscribe"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="subscribe__msg" aria-live="polite" data-subscribe-msg></p>
+      </form>
+    </div>
+    <div class="container footer__bottom">
+      <p>&copy; <span data-year>2026</span> Kafe Ramelau. All rights reserved.</p>
+      <p>Made with love in Dili.</p>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
